@@ -42,7 +42,7 @@ def conectar_sistema():
     credenciales_dict = dict(st.secrets["gcp_service_account"])
     creds = Credentials.from_service_account_info(credenciales_dict, scopes=scopes)
     cliente = gspread.authorize(creds)
-    archivo = cliente.open("Base_Datos_Estructura_Bolivar")
+    archivo = cliente.open_by_url("https://docs.google.com/spreadsheets/d/1PSgX8XsvFKu1DZwJmb69k5_8mkXrjeTIjikq-c9XOPw/edit?gid=0#gid=0")
     hoja_activistas = archivo.worksheet("Hoja 1")
     hoja_usuarios = archivo.worksheet("Usuarios")
     return GestorEstructura(hoja_activistas, hoja_usuarios)
